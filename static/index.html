@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare file contents locally and review duplicates without uploading or deleting anything."
+    />
+    <title>Duplicate File Finder</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong>LOCAL TOOLS / 05</strong><span>Free · No account needed</span>
+      </nav>
+      <h1>Spot repeated files. Stay in control.</h1>
+      <p>
+        Compare file contents locally and review duplicates without uploading or
+        deleting anything.
+      </p>
+    </header>
+    <main>
+      <h2>Duplicate File Finder</h2>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <div id="stats" class="stats"></div>
+      <div class="grid">
+        <section class="panel">
+          <h2>Choose files</h2>
+          <p class="muted">
+            Select multiple files. Nothing is uploaded, moved or deleted.
+            Maximum 100 MB per file in browser mode.
+          </p>
+          <label for="files">Files to compare</label
+          ><input id="files" type="file" multiple /><button id="scan">
+            Find duplicates
+          </button>
+          <p id="progress" role="status"></p>
+          <button id="export" class="secondary" disabled>Export report</button>
+        </section>
+        <section class="panel">
+          <h2>Duplicate groups</h2>
+          <div id="list">
+            <p class="empty">
+              Select files and scan to compare their contents.
+            </p>
+          </div>
+        </section>
+      </div>
+      <footer>
+        Runs on your computer. No API keys, subscriptions or remote assets.
+      </footer>
+    </main>
+  </body>
+</html>
