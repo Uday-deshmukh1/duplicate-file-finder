@@ -68,7 +68,7 @@ The CLI recursively scans regular files, skips symlinks and directory junctions,
 
 ## Architecture and decisions
 
-The browser loads files from `static/`. `app.py` serves an allowlist of assets and a JSON API. `project.py` contains domain rules and database schema. `validation.py` provides input checks. SQL values are parameterized and writes run inside a transaction.
+The browser loads the interface from `static/` through `app.py`. File comparison runs in browser memory using Web Crypto. The separate `scanner.py` reads local files in chunks for command-line scans; neither scan path stores file contents in a server database.
 
 The local server checks Host and Origin headers and requires a per-process token for mutations. This supports a personal local workflow; the Python development server is not intended for public hosting.
 
@@ -116,14 +116,12 @@ Demonstrate the main workflow, show one failure case, walk through a test, and e
 
 Browser mode accepts individual files up to 100 MB each. Use the CLI for recursive folders and larger files. SHA-256 matches are practical evidence, not mathematical proof against collisions. Potential redundant bytes are logical size, not guaranteed recoverable disk space. No deletion feature.
 
-This is a personal, local application. It has no cloud synchronization, accounts, telemetry or paid integrations. Source code deliberately has no explanatory comments; design explanations live in this README.
+This is a personal, local application. It has no cloud synchronization, accounts, telemetry or paid integrations.
 
 ## Troubleshooting
 
 - Port occupied: use `--port 8010` and open the printed address.
 - Forbidden response: use the exact `http://127.0.0.1:PORT` address.
-- Save asks you to refresh: the server restarted; reload to get the new token.
-- Storage unavailable: check disk space and write access to the data folder.
 - Python missing: install Python 3.11+ and restart your terminal.
 
 ## Possible next steps
